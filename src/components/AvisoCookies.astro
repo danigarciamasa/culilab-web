@@ -111,5 +111,31 @@ import { url } from '../utils';
   }
   .aviso-cookies__botones {
     flex: 0 0 auto;
+    margin-top: 0;
+  }
+  /* Móvil: el aviso ocupaba casi la mitad de la primera pantalla y tapaba la USP y los CTA.
+     Texto más pequeño, menos relleno y los dos botones en una fila (siguen midiendo 48 px de alto). */
+  @media (max-width: 40rem) {
+    .aviso-cookies {
+      padding-block: 0.6rem;
+      border-top-width: 3px;
+    }
+    .aviso-cookies__caja {
+      gap: 0.5rem;
+    }
+    .aviso-cookies__texto {
+      flex-basis: 100%;
+      font-size: 0.8rem;
+      line-height: 1.4;
+    }
+    .aviso-cookies__botones {
+      flex: 1 1 100%;
+      flex-wrap: nowrap;
+      gap: 0.5rem;
+    }
+    .aviso-cookies__botones .boton {
+      flex: 1 1 0;
+      padding-inline: 0.75rem;
+    }
   }
 </style>
