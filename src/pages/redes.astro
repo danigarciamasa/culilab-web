@@ -1,0 +1,295 @@
+---
+// CONTENIDOS PARA REDES (pieza 4 del enunciado final): las 6 publicaciones y los 2 vídeos terminados,
+// con su ficha (red, formato, fecha, persona, objetivo, copy, hashtags, CTA) y el calendario de 4 semanas.
+// Página de portfolio: noindex (no compite en Google con las páginas del keyword map).
+import Base from '../layouts/Base.astro';
+import { url } from '../utils';
+
+const UTM = 'utm_medium=social&utm_campaign=lanzamiento_dic26';
+
+type Pieza = {
+  id: string;
+  titulo: string;
+  fecha: string;
+  red: string;
+  formato: string;
+  pilar: string;
+  persona: string;
+  objetivo: string;
+  kpi: string;
+  copyIG: string;
+  copyTT?: string;
+  hashtags: string;
+  cta: string;
+  enlace?: string;
+  imgs?: string[];
+  video?: { src: string; poster: string; guion: string };
+  alt: string;
+};
+
+const piezas: Pieza[] = [
+  {
+    id: 'P1', titulo: 'Lanzamiento: «Deja de seguir recetas a ciegas»', fecha: 'Lun 7/12 · 20:00',
+    red: 'Instagram (fijado) + TikTok (modo foto)', formato: 'Carrusel de 4 (4:5)', pilar: 'Aprende con método',
+    persona: 'Carla y Hugo · descubrimiento', objetivo: 'Seguidores (S2)', kpi: 'Seguidores y guardados ÷ alcance ≥ 2 %',
+    copyIG: 'Cuando un plato falla, la receta no te dice por qué. Nosotros sí 🔬 Somos CuliLab, una escuela online de cocina que explica la ciencia de cada técnica con lo que tienes en casa: por qué se corta una mayonesa, por qué la carne sale gris o a qué temperatura está en su punto. 👉 Empieza por la guía gratis «10 errores al empezar a cocinar»: enlace en el perfil. ¿Qué plato se te resiste? Cuéntanoslo 👇',
+    copyTT: 'Nueva escuela de cocina que te explica el PORQUÉ 🔬 Síguenos si estás harto de recetas que no salen. Guía gratis en el perfil.',
+    hashtags: '#cienciaenlacocina #aprenderacocinar #cocinaencasa #trucosdecocina #culilab',
+    cta: 'Seguir + guía gratis (enlace en la bio)', enlace: `/guia-gratuita/?utm_source=instagram&${UTM}&utm_content=bio`,
+    imgs: ['P1_lanzamiento_1', 'P1_lanzamiento_2', 'P1_lanzamiento_3', 'P1_lanzamiento_4'],
+    alt: 'Carrusel de presentación de CuliLab: «Deja de seguir recetas a ciegas. Entiende el porqué», por qué existimos, los tipos de contenido y la guía gratuita de 10 errores.',
+  },
+  {
+    id: 'V1', titulo: 'Vídeo 1 · «Tu filete sale gris por esto»', fecha: 'Mié 9/12 · 20:30 (Reel jue 10/12)',
+    red: 'TikTok + Reel de Instagram', formato: 'Vídeo vertical 9:16 · 30 s · subtitulado', pilar: 'Errores y soluciones',
+    persona: 'Hugo · descubrimiento', objetivo: 'Alcance (S1)', kpi: 'Visualizaciones, % visto completo y toques en el perfil',
+    copyIG: 'Si tu filete sale gris, no es culpa del filete 🥩 Son 3 errores y los 3 tienen arreglo. Los otros 7, en la guía gratis del perfil.',
+    copyTT: 'Si tu filete sale gris, no es culpa del filete 🥩 Los otros 7 errores, en la guía gratis del perfil.',
+    hashtags: '#trucosdecocina #aprenderacocinar #cienciaenlacocina #culilab',
+    cta: '«Los otros 7 errores, en la guía gratis» (bio)', enlace: `/guia-gratuita/?utm_source=tiktok&${UTM}&utm_content=v1`,
+    video: { src: 'V1_filete-gris_30s.mp4', poster: 'V1_filete-gris_30s_portada', guion: '0–3 s gancho «Tu filete sale gris por ESTO» · 3–8 s el porqué: agua a 100 °C frente a dorado desde 140 °C · 8–23 s tres errores (no secarla, sartén tibia, amontonarla) · 23–27 s costra · 27–30 s CTA a la guía.' },
+    alt: 'Vídeo con subtítulos: por qué el filete sale gris y tres errores para evitarlo; termina con la guía gratis.',
+  },
+  {
+    id: 'P5', titulo: 'Encuesta + guía gratis (pieza de tráfico)', fecha: 'Vie 11/12 · 13:30',
+    red: 'Instagram', formato: '4 stories (9:16) con encuesta y sticker de enlace', pilar: 'Errores y soluciones',
+    persona: 'Carla y Hugo · conversión', objetivo: 'Tráfico y registros (S4)', kpi: 'Votos, toques en el enlace y generate_lead con utm_content=p5_story_guia',
+    copyIG: '1) ¿Qué se te resiste más? carne gris · mayonesa cortada · arroz pastoso · ajo quemado → 2) Casi todos esos fallos tienen arreglo → 3) Los 10 errores más comunes al empezar a cocinar → 4) Descárgala aquí 👇',
+    hashtags: '— (stories: sin hashtags)',
+    cta: 'Sticker de enlace «GUÍA GRATIS»', enlace: `/guia-gratuita/?utm_source=instagram&${UTM}&utm_content=p5_story_guia`,
+    imgs: ['P5_story-guia_1', 'P5_story-guia_2', 'P5_story-guia_3', 'P5_story-guia_4'],
+    alt: 'Cuatro stories: encuesta sobre el fallo que más se resiste, mensaje de que tiene arreglo, portada de la guía y botón de descarga.',
+  },
+  {
+    id: 'P3', titulo: '«Mito o ciencia: la sal» (pieza de interacción)', fecha: 'Lun 14/12 · 20:00 (respuesta mar 15/12)',
+    red: 'Instagram + TikTok (modo foto)', formato: 'Post 4:5 + story de respuesta', pilar: 'Ciencia de la técnica',
+    persona: 'Carla · consideración', objetivo: 'Interacción (S3)', kpi: '≥ 15 comentarios a 48 h',
+    copyIG: 'MITO o CIENCIA 🧂 «Si salas la carne justo antes de la sartén, ya no se dora.» Respóndenos en comentarios (sin mirar Google 😏). Mañana, la respuesta en stories.',
+    copyTT: '¿MITO o CIENCIA? 🧂 Salar la carne justo antes de la sartén impide que se dore. Comenta y mañana te lo explicamos.',
+    hashtags: '#mitoociencia #cienciaenlacocina #cocinaencasa #culilab',
+    cta: 'Comenta MITO o CIENCIA → story con enlace a la entrada de Maillard', enlace: `/blog/reaccion-de-maillard/?utm_source=instagram&${UTM}&utm_content=p3_story_sal`,
+    imgs: ['P3_mito-o-ciencia_post', 'P3_mito-o-ciencia_story-respuesta'],
+    alt: 'Post con la frase «Si salas la carne justo antes de la sartén, ya no se dora» y botones MITO y CIENCIA; story con la respuesta: mito a medias.',
+  },
+  {
+    id: 'P2', titulo: 'Maillard en 4 claves (pieza para guardar)', fecha: 'Lun 21/12 · 20:00',
+    red: 'Instagram + TikTok (modo foto)', formato: 'Carrusel de 8 (4:5)', pilar: 'Ciencia de la técnica',
+    persona: 'Carla · descubrimiento → consideración', objetivo: 'Guardados (O2)', kpi: 'Guardados ÷ alcance ≥ 2 %',
+    copyIG: '¿Tu carne sale gris? No es la sartén: es el agua 💧 El dorado tiene nombre, reacción de Maillard, y empieza hacia los 140 °C. Las 4 claves: sécala, sartén muy caliente, sin amontonar y no la muevas. Guárdalo para tu próximo filete 📌 La explicación completa, en el blog (enlace en el perfil).',
+    copyTT: 'La carne gris tiene explicación científica 🔬 4 claves para dorarla. Guárdalo.',
+    hashtags: '#reacciondemaillard #cienciaenlacocina #trucosdecocina #culilab',
+    cta: 'Guárdalo + entrada del blog', enlace: `/blog/reaccion-de-maillard/?utm_source=instagram&${UTM}&utm_content=p2`,
+    imgs: ['P2_maillard_1', 'P2_maillard_2', 'P2_maillard_3', 'P2_maillard_4', 'P2_maillard_5', 'P2_maillard_6', 'P2_maillard_7', 'P2_maillard_8'],
+    alt: 'Carrusel de 8: qué es la reacción de Maillard, por qué el agua impide el dorado y las cuatro claves para dorar la carne.',
+  },
+  {
+    id: 'V2', titulo: 'Vídeo 2 · «Salva tu mayonesa en 30 s»', fecha: 'Mié 23/12 · 20:30 (Reel jue 24/12)',
+    red: 'TikTok + Reel de Instagram', formato: 'Vídeo vertical 9:16 · 30 s · subtitulado', pilar: 'Errores y soluciones',
+    persona: 'Hugo · descubrimiento', objetivo: 'Alcance (O1)', kpi: 'Visualizaciones, compartidos y toques en el perfil',
+    copyIG: '¿Se te ha cortado la mayonesa? No la tires 🥚 Es una emulsión y tiene arreglo: vaso limpio, una cucharada de agua y añade la cortada poco a poco. Este y otros 9 errores, en la guía gratis del perfil.',
+    copyTT: 'No tires la mayonesa cortada 🥚 Sálvala en 30 s y entiende por qué se corta.',
+    hashtags: '#mayonesa #trucosdecocina #cienciaenlacocina #culilab',
+    cta: '«Este y otros 9 errores, en la guía gratis» (bio)', enlace: `/guia-gratuita/?utm_source=tiktok&${UTM}&utm_content=v2`,
+    video: { src: 'V2_salva-tu-mayonesa_30s.mp4', poster: 'V2_salva-tu-mayonesa_30s_portada', guion: '0–3 s gancho «¿Se te ha cortado la mayonesa? No la tires» · 3–10 s es una emulsión · 10–15 s tres causas · 15–27 s cómo salvarla en 3 pasos · 27–30 s CTA a la guía.' },
+    alt: 'Vídeo con subtítulos: por qué se corta la mayonesa y cómo salvarla en tres pasos; termina con la guía gratis.',
+  },
+  {
+    id: 'P4', titulo: 'La tabla de la baja temperatura', fecha: 'Lun 28/12 · 20:00',
+    red: 'Instagram', formato: 'Carrusel de 5 (4:5)', pilar: 'Temperatura y precisión',
+    persona: 'Carla y Alejandro · consideración', objetivo: 'Guardados + tráfico (O2, O5)', kpi: 'Guardados y sesiones en la entrada de baja temperatura',
+    copyIG: 'El punto de la carne es una temperatura, no un tiempo 🌡️ Por eso un filete «de 4 minutos por lado» a veces sale perfecto y a veces no. Guarda la tabla de ternera y, si quieres las de cerdo, pollo y pescado con sus reglas de seguridad, están en el blog (enlace en el perfil). ¿Quieres practicarlo? Clase de prueba gratis en la web.',
+    hashtags: '#cocinaabajatemperatura #sousvide #cienciaenlacocina #culilab',
+    cta: 'Guárdalo + blog → clase de prueba', enlace: `/blog/cocina-a-baja-temperatura-tiempos-y-temperaturas/?utm_source=instagram&${UTM}&utm_content=p4`,
+    imgs: ['P4_baja-temperatura_1', 'P4_baja-temperatura_2', 'P4_baja-temperatura_3', 'P4_baja-temperatura_4', 'P4_baja-temperatura_5'],
+    alt: 'Carrusel de 5: el punto es una temperatura, tabla de ternera a baja temperatura, por qué no se pasa, el marcado final y enlace al blog.',
+  },
+  {
+    id: 'P6', titulo: 'Directo gratis «Dorar sin miedo»', fecha: 'Mié 30/12 · 20:00 (directo jue 14/1/2027, 20:30)',
+    red: 'Instagram', formato: 'Post 4:5 + story con cuenta atrás', pilar: 'Aprende con método',
+    persona: 'Carla · consideración → relación', objetivo: 'Interacción y comunidad (O2)', kpi: 'Comentarios «DIRECTO» y recordatorios activados',
+    copyIG: 'Directo gratis: «Dorar sin miedo» 🔥 Jueves 14 de enero, 20:30 (hora peninsular), 30 minutos. Por qué la carne se seca y cómo conseguir costra en la sartén de casa. Trae tu duda (o tu filete gris). Comenta DIRECTO y te avisamos.',
+    hashtags: '#directo #cienciaenlacocina #aprenderacocinar #culilab',
+    cta: 'Comenta DIRECTO + recordatorio en la story',
+    imgs: ['P6_directo_post', 'P6_directo_story'],
+    alt: 'Anuncio del directo gratuito «Dorar sin miedo» el jueves 14 de enero a las 20:30, con llamada a comentar DIRECTO.',
+  },
+];
+
+const semanas = [
+  { s: 'Semana 1 · 7–13/12', ig: 'P1 (lun) · V1 como Reel (jue) · P5 stories (vie)', tt: 'P1 modo foto (lun) · V1 (mié)', foco: 'Lanzamiento y primeras visitas a la guía' },
+  { s: 'Semana 2 · 14–20/12', ig: 'P3 post (lun) · respuesta en story con enlace (mar)', tt: 'P3 modo foto (lun)', foco: 'Interacción; medición del primer tramo el 16/12' },
+  { s: 'Semana 3 · 21–27/12', ig: 'P2 carrusel (lun) · V2 como Reel (jue)', tt: 'P2 modo foto (lun) · V2 (mié)', foco: 'Guardados y alcance con el pilar de ciencia' },
+  { s: 'Semana 4 · 28/12–3/1', ig: 'P4 carrusel (lun) · P6 post + story (mié)', tt: 'Duo/respuesta a comentarios de V1 y V2', foco: 'Tráfico al blog y a la clase de prueba; anuncio del directo' },
+];
+---
+
+<Base
+  title="Contenidos para redes sociales · CuliLab"
+  description="Las 6 publicaciones y los 2 vídeos de lanzamiento de CuliLab para Instagram y TikTok, con su calendario, copy, hashtags y llamada a la acción."
+  noindex
+>
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="cabecera-seccion">
+        <p class="antetitulo">Portfolio · pieza 4</p>
+        <h1>Contenidos para Instagram y TikTok</h1>
+        <p class="entradilla">
+          Seis publicaciones y dos vídeos cortos terminados, cada uno con su red, formato, persona, objetivo y llamada a la
+          acción. Usuario previsto: @culilab.es en las dos redes. Todas las piezas llevan a una URL de esta web con UTM.
+        </p>
+      </div>
+      <div class="redes-resumen">
+        <article class="tarjeta tarjeta--roja">
+          <h2 class="redes-h">Instagram · Carla</h2>
+          <p>Comunidad y conversión: carruseles que se guardan, stories con enlace y directos. 2 publicaciones y 3 stories por semana.</p>
+        </article>
+        <article class="tarjeta tarjeta--verde">
+          <h2 class="redes-h">TikTok · Hugo</h2>
+          <p>Alcance: vídeos de 30 s con gancho en los 3 primeros segundos y subtítulos. 1–2 vídeos por semana, de 20:00 a 21:30.</p>
+        </article>
+        <article class="tarjeta">
+          <h2 class="redes-h">Pilares (reparto)</h2>
+          <p>Errores y soluciones 40 % · Ciencia de la técnica 30 % · Temperatura y precisión 15 % · Aprende con método 15 %.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--clara">
+    <div class="contenedor">
+      <h2>Calendario de 4 semanas (7/12/2026 – 3/1/2027)</h2>
+      <div class="tabla-scroll" tabindex="0" role="region" aria-label="Calendario de publicaciones">
+        <table class="cal">
+          <thead><tr><th scope="col">Semana</th><th scope="col">Instagram</th><th scope="col">TikTok</th><th scope="col">Foco</th></tr></thead>
+          <tbody>
+            {semanas.map((w) => (
+              <tr><th scope="row">{w.s}</th><td>{w.ig}</td><td>{w.tt}</td><td>{w.foco}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  {piezas.map((p, i) => (
+    <section class={`seccion${i % 2 ? ' seccion--clara' : ''}`} id={p.id.toLowerCase()}>
+      <div class="contenedor pieza">
+        <div class="pieza__media">
+          {p.video && (
+            <video controls preload="none" playsinline width="360" height="640" poster={url(`/img/redes/${p.video.poster}.webp`)}>
+              <source src={url(`/redes/${p.video.src}`)} type="video/mp4" />
+            </video>
+          )}
+          {p.imgs && (
+            <div class="galeria" tabindex="0" role="region" aria-label={`Imágenes de ${p.id}`}>
+              {p.imgs.map((im, k) => (
+                <img src={url(`/img/redes/${im}.webp`)} alt={k === 0 ? p.alt : `${p.id}, imagen ${k + 1} de ${p.imgs!.length}`} loading="lazy" width="360" height={im.includes('story') ? 640 : 450} />
+              ))}
+            </div>
+          )}
+        </div>
+        <div>
+          <p class="antetitulo">{p.id} · {p.fecha}</p>
+          <h2>{p.titulo}</h2>
+          <dl class="ficha">
+            <dt>Red y formato</dt><dd>{p.red} · {p.formato}</dd>
+            <dt>Pilar</dt><dd>{p.pilar}</dd>
+            <dt>Persona y fase</dt><dd>{p.persona}</dd>
+            <dt>Objetivo · KPI</dt><dd>{p.objetivo} · {p.kpi}</dd>
+            <dt>Copy Instagram</dt><dd>{p.copyIG}</dd>
+            {p.copyTT && (<><dt>Copy TikTok</dt><dd>{p.copyTT}</dd></>)}
+            <dt>Hashtags</dt><dd>{p.hashtags}</dd>
+            <dt>CTA</dt><dd>{p.enlace ? <a href={url(p.enlace)}>{p.cta}</a> : p.cta}</dd>
+            {p.video && (<><dt>Guion</dt><dd>{p.video.guion}</dd></>)}
+            <dt>Texto alternativo</dt><dd>{p.alt}</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .redes-resumen {
+    display: grid;
+    gap: 1.2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  }
+  .redes-h {
+    font-size: 1.2rem;
+  }
+  .tabla-scroll {
+    overflow-x: auto;
+  }
+  .cal {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 640px;
+    background: var(--blanco);
+  }
+  .cal th,
+  .cal td {
+    text-align: left;
+    padding: 0.7rem;
+    border-bottom: 1px solid var(--crema-2);
+    vertical-align: top;
+  }
+  .cal thead th {
+    background: var(--verde);
+    color: #fff;
+  }
+  .pieza {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+  }
+  @media (min-width: 900px) {
+    .pieza {
+      grid-template-columns: 1fr 1.1fr;
+    }
+  }
+  .pieza video {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    border-radius: var(--radio);
+    background: #000;
+  }
+  .galeria {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(75%, 300px);
+    gap: 0.8rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.6rem;
+  }
+  .galeria img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    scroll-snap-align: start;
+    box-shadow: var(--sombra);
+  }
+  .ficha {
+    display: grid;
+    grid-template-columns: minmax(8rem, auto) 1fr;
+    gap: 0.45rem 1rem;
+    margin: 0;
+  }
+  .ficha dt {
+    font-weight: 700;
+    color: var(--verde);
+  }
+  .ficha dd {
+    margin: 0;
+  }
+  @media (max-width: 600px) {
+    .ficha {
+      grid-template-columns: 1fr;
+    }
+    .ficha dd {
+      margin-bottom: 0.4rem;
+    }
+  }
+</style>
