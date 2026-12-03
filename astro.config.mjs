@@ -8,8 +8,8 @@ export default defineConfig({
   site: 'https://danigarciamasa.github.io',
   base: '/culilab-web',
   trailingSlash: 'always',
-  // La página de «gracias» no va al sitemap (lleva noindex).
-  integrations: [sitemap({ filter: (page) => !page.includes('/gracias/') })],
+  // «gracias» y «redes» (portfolio) no van al sitemap: llevan noindex.
+  integrations: [sitemap({ filter: (page) => !page.includes('/gracias/') && !page.includes('/redes/') })],
   // CSS dentro del HTML: sin petición que bloquee el renderizado (PageSpeed, Misión 3).
   build: { inlineStylesheets: 'always' },
   // Fuentes servidas desde la propia web (solo latín) con fuentes de reserva ajustadas a sus medidas:
