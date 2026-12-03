@@ -9,6 +9,13 @@ keyword: "cocina a baja temperatura tiempos y temperaturas"
 cta: "clase"
 image: "img/blog/baja-temperatura-puntos.webp"
 imageAlt: "Cinco tarjetas con la temperatura del baño para cada punto de un filete de ternera: poco hecho 49–53 °C, al punto menos 54–57 °C, al punto 57–62 °C, hecho 63–68 °C y muy hecho 69 °C o más"
+faq:
+  - p: "¿A qué temperatura se cocina la ternera a baja temperatura?"
+    r: "Para piezas de unos 2,5 cm: poco hecho 49–53 °C, al punto 57–62 °C y hecho 63–68 °C, entre 1 hora y 3 horas y media según el punto."
+  - p: "¿Es seguro cocinar pollo a baja temperatura?"
+    r: "Sí, si respetas a la vez temperatura y tiempo: a menos temperatura hace falta más tiempo para eliminar la salmonela una vez que el centro de la pieza la ha alcanzado. Usa siempre tablas de referencia."
+  - p: "¿Hay que congelar el pescado antes de cocinarlo a baja temperatura?"
+    r: "Si lo vas a cocinar por debajo de 60 °C, sí: la AESAN recomienda congelarlo a −15 °C o menos al menos 4 días (5 días en un congelador de casa) para eliminar el anisakis."
 ---
 
 Si ya cocinas con soltura, sabes lo que frustra: el mismo filete, la misma sartén, y un día sale perfecto y al siguiente, pasado. La **cocina a baja temperatura** resuelve justo eso, pero solo si conoces los **tiempos y temperaturas** de cada alimento y entiendes por qué funcionan. Aquí tienes la tabla que usamos de referencia, el porqué de cada número y las reglas de seguridad que no conviene saltarse.

@@ -19,6 +19,8 @@ const blog = defineCollection({
     image: z.string().optional(),      // ruta dentro de public/, p. ej. img/blog/mayonesa.webp
     imageAlt: z.string().optional(),
     draft: z.boolean().default(false), // true = no se publica
+    // Preguntas frecuentes al final de la entrada + datos estructurados FAQPage (oportunidad SEO, dossier p. 7)
+    faq: z.array(z.object({ p: z.string(), r: z.string() })).optional(),
   }),
 });
 

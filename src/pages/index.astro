@@ -164,6 +164,10 @@ const schema = [
           <a class="boton" href={url('/clase-de-prueba/')}>Reservar clase de prueba</a>
         </article>
       </div>
+      <p class="texto-centro precio-home">
+        La guía y la clase de prueba son gratis. Después, suscripción de 7,90 € al mes sin permanencia.{" "}
+        <a href={url('/planes/')}>Ver planes y cómo funciona →</a>
+      </p>
     </div>
   </section>
 
@@ -282,5 +286,8 @@ const schema = [
     .diferencia {
       grid-template-columns: 1fr 1fr;
     }
+  }
+  .precio-home {
+    margin-top: 1.6rem;
   }
 </style>
