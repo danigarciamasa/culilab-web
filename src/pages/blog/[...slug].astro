@@ -64,7 +64,15 @@ const migas = {
     { '@type': 'ListItem', position: 3, name: data.title },
   ],
 };
-const schema = [articulo, migas];
+// Preguntas frecuentes: las mismas que se ven al final de la entrada (FAQPage).
+const faqSchema = data.faq?.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: data.faq.map((f) => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })),
+    }
+  : null;
+const schema = faqSchema ? [articulo, migas, faqSchema] : [articulo, migas];
 ---
 
 <Base
@@ -87,6 +95,17 @@ const schema = [articulo, migas];
       </p>
       {data.image && <img src={url(`/${data.image}`)} alt={data.imageAlt ?? ''} width="1200" height="675" fetchpriority="high" />}
       <Content />
+      {data.faq?.length && (
+        <section class="faq-entrada" aria-labelledby="faq-titulo">
+          <h2 id="faq-titulo">Preguntas frecuentes</h2>
+          {data.faq.map((f) => (
+            <details>
+              <summary>{f.p}</summary>
+              <p>{f.r}</p>
+            </details>
+          ))}
+        </section>
+      )}
 
       <aside class="cta-entrada">
         <h2>{cta.titulo}</h2>
@@ -156,5 +175,18 @@ const schema = [articulo, migas];
     font-family: var(--font-titulos);
     font-weight: 600;
     color: var(--verde);
+  }
+  .faq-entrada {
+    margin: 2rem 0;
+  }
+  .faq-entrada details {
+    border-bottom: 1px solid var(--crema-2);
+  }
+  .faq-entrada summary {
+    cursor: pointer;
+    font-weight: 700;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
   }
 </style>

@@ -9,6 +9,13 @@ keyword: "reacción de Maillard"
 cta: "guia"
 image: "img/blog/reaccion-de-maillard.webp"
 imageAlt: "Escala de temperaturas de la superficie de la carne: hasta 100 °C se cuece, desde unos 140 °C se produce la reacción de Maillard y por encima de 180 °C se quema"
+faq:
+  - p: "¿A qué temperatura se produce la reacción de Maillard?"
+    r: "La fase que da color y aroma arranca a partir de unos 140 °C y solo en seco. Mientras la superficie esté mojada se queda en 100 °C y la carne se cuece en vez de dorarse."
+  - p: "¿Por qué mi carne sale gris en la sartén?"
+    r: "Por agua en la superficie, una sartén que se enfría al llenarla o por moverla demasiado. Sécala, precalienta la sartén 2 o 3 minutos, no la amontones y no la muevas hasta que se despegue sola."
+  - p: "¿Cuándo hay que salar la carne para que se dore?"
+    r: "Justo antes de cocinarla o con al menos 40 minutos de antelación. Entre medias la carne suelta líquido y se dora peor."
 ---
 
 Pones el filete en la sartén, esperas el chisporroteo… y lo que oyes es un hervor triste. La carne suelta agua, se queda gris y sabe a poco. La culpa no es del filete ni de tu sartén: es que no se ha producido la **reacción de Maillard**, la responsable del dorado, la costra y ese aroma a carne asada que te hace la boca agua. Cuando entiendes qué la activa y qué la frena, dorar deja de ser cuestión de suerte.

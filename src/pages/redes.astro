@@ -23,6 +23,7 @@ type Pieza = {
   cta: string;
   enlace?: string;
   imgs?: string[];
+  tt?: boolean; // versión 9:16 para el modo foto de TikTok (zona segura centrada)
   video?: { src: string; poster: string; guion: string };
   alt: string;
 };
@@ -36,6 +37,7 @@ const piezas: Pieza[] = [
     copyTT: 'Nueva escuela de cocina que te explica el PORQUÉ 🔬 Síguenos si estás harto de recetas que no salen. Guía gratis en el perfil.',
     hashtags: '#cienciaenlacocina #aprenderacocinar #cocinaencasa #trucosdecocina #culilab',
     cta: 'Seguir + guía gratis (enlace en la bio)', enlace: `/guia-gratuita/?utm_source=instagram&${UTM}&utm_content=bio`,
+    tt: true,
     imgs: ['P1_lanzamiento_1', 'P1_lanzamiento_2', 'P1_lanzamiento_3', 'P1_lanzamiento_4'],
     alt: 'Carrusel de presentación de CuliLab: «Deja de seguir recetas a ciegas. Entiende el porqué», por qué existimos, los tipos de contenido y la guía gratuita de 10 errores.',
   },
@@ -68,6 +70,7 @@ const piezas: Pieza[] = [
     copyTT: '¿MITO o CIENCIA? 🧂 Salar la carne justo antes de la sartén impide que se dore. Comenta y mañana te lo explicamos.',
     hashtags: '#mitoociencia #cienciaenlacocina #cocinaencasa #culilab',
     cta: 'Comenta MITO o CIENCIA → story con enlace a la entrada de Maillard', enlace: `/blog/reaccion-de-maillard/?utm_source=instagram&${UTM}&utm_content=p3_story_sal`,
+    tt: true,
     imgs: ['P3_mito-o-ciencia_post', 'P3_mito-o-ciencia_story-respuesta'],
     alt: 'Post con la frase «Si salas la carne justo antes de la sartén, ya no se dora» y botones MITO y CIENCIA; story con la respuesta: mito a medias.',
   },
@@ -79,6 +82,7 @@ const piezas: Pieza[] = [
     copyTT: 'La carne gris tiene explicación científica 🔬 4 claves para dorarla. Guárdalo.',
     hashtags: '#reacciondemaillard #cienciaenlacocina #trucosdecocina #culilab',
     cta: 'Guárdalo + entrada del blog', enlace: `/blog/reaccion-de-maillard/?utm_source=instagram&${UTM}&utm_content=p2`,
+    tt: true,
     imgs: ['P2_maillard_1', 'P2_maillard_2', 'P2_maillard_3', 'P2_maillard_4', 'P2_maillard_5', 'P2_maillard_6', 'P2_maillard_7', 'P2_maillard_8'],
     alt: 'Carrusel de 8: qué es la reacción de Maillard, por qué el agua impide el dorado y las cuatro claves para dorar la carne.',
   },
@@ -187,6 +191,16 @@ const semanas = [
               ))}
             </div>
           )}
+          {p.tt && p.imgs && (
+            <>
+              <p class="tt-titulo">Versión TikTok (modo foto 9:16, texto en la zona segura central)</p>
+              <div class="galeria galeria--tt" tabindex="0" role="region" aria-label={`Versión TikTok de ${p.id}`}>
+                {p.imgs.filter((im) => !im.includes('story')).map((im, k) => (
+                  <img src={url(`/img/redes/tiktok/${im}_tiktok.webp`)} alt={`${p.id} en formato TikTok, imagen ${k + 1}`} loading="lazy" width="270" height="480" />
+                ))}
+              </div>
+            </>
+          )}
         </div>
         <div>
           <p class="antetitulo">{p.id} · {p.fecha}</p>
@@ -270,6 +284,14 @@ const semanas = [
     border-radius: 10px;
     scroll-snap-align: start;
     box-shadow: var(--sombra);
+  }
+  .tt-titulo {
+    font-weight: 700;
+    color: var(--verde);
+    margin: 1rem 0 0.4rem;
+  }
+  .galeria--tt {
+    grid-auto-columns: min(40%, 170px);
   }
   .ficha {
     display: grid;

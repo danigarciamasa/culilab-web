@@ -10,6 +10,13 @@ keyword: "por qué se corta la mayonesa"
 cta: "guia"
 image: "img/blog/mayonesa-emulsion.webp"
 imageAlt: "Esquema de una mayonesa vista al microscopio: gotas de aceite rodeadas de lecitina de la yema, repartidas en el agua de la yema y el limón"
+faq:
+  - p: "¿Por qué se corta la mayonesa?"
+    r: "Porque la emulsión se rompe: las gotas de aceite se juntan y se separan del agua. Las tres causas habituales son echar el aceite muy rápido al principio, poner demasiado aceite para tan poca agua e ingredientes a temperaturas muy distintas."
+  - p: "¿Cómo se arregla una mayonesa cortada?"
+    r: "En un vaso limpio pon una cucharada de agua (o una yema nueva) y bate mientras añades la mayonesa cortada poco a poco. Cuando espese, añade el resto más deprisa."
+  - p: "¿El huevo tiene que estar a temperatura ambiente?"
+    r: "Ayuda: con el huevo recién sacado de la nevera el aceite está más espeso y cuesta más dividirlo en gotas finas. Lo importante es que huevo y aceite estén a una temperatura parecida."
 ---
 
 Estás batiendo, todo va bien y, de repente, la mayonesa se convierte en un charco de aceite con grumos amarillos. ¿Por qué se corta la mayonesa? No es mala suerte ni el «mal fario» de la batidora: es física. Y cuando entiendes qué ha pasado, puedes arreglarla en medio minuto y evitar que te vuelva a ocurrir.
