@@ -35,8 +35,8 @@ export const PILARES = [
 
 // Redes sociales (comprobad antes que el @ está libre: Misión 0, tarea 1).
 export const SOCIAL = {
-  instagram: '', // p. ej. 'https://www.instagram.com/culilab/'
-  tiktok: '',    // p. ej. 'https://www.tiktok.com/@culilab'
+  instagram: 'https://www.instagram.com/culilab.es/', // cuenta creada el 03/12/2026
+  tiktok: 'https://www.tiktok.com/@culilab.es', // cuenta creada el 03/12/2026
 };
 
 // Email de contacto del equipo (una cuenta gratuita de Gmail vale).
