@@ -90,7 +90,8 @@ Redes sociales: perfiles de Instagram y TikTok (Pieza 4)
 Campaña de Google Ads planificada: estructura, palabras clave, anuncios y simulación (Pieza 5)
 
 - [CuliLab_M6_campana_SEM.xlsx](05_campana/CuliLab_M6_campana_SEM.xlsx)
-- [M6_simulacion_anuncios.png](05_campana/M6_simulacion_anuncios.png)
+- [M6_simulacion_anuncios.png](05_campana/M6_simulacion_anuncios.png) (versión inicial)
+- [anuncios_campana_revisada_20261213.png](05_campana/anuncios_campana_revisada_20261213.png) (campaña revisada el 13/12/2026: dos campañas sobre la demanda medida)
 
 ## 06_conversion_analitica
 Conversión y analítica: GA4, Brevo (formularios, doble opt-in, alta de prueba), emails, flujo y cuadro de mando (Pieza 6)
