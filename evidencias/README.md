@@ -20,6 +20,7 @@ Investigación de marca, mercado, competidores y palabras clave (Pieza 1 y 3)
 - [37_Fuente_Scoolinary_planes-precios_2026-10-29.jpg](01_investigacion/37_Fuente_Scoolinary_planes-precios_2026-10-29.jpg)
 - [38_Redes_Instagram_culilab.es_LIBRE_2026-10-29.jpg](01_investigacion/38_Redes_Instagram_culilab.es_LIBRE_2026-10-29.jpg)
 - [39_Redes_TikTok_culilab.es_LIBRE_2026-10-29.jpg](01_investigacion/39_Redes_TikTok_culilab.es_LIBRE_2026-10-29.jpg)
+- [UBERSUGGEST_curso-cocina-baja-temperatura_ES_20261213.jpg](01_investigacion/UBERSUGGEST_curso-cocina-baja-temperatura_ES_20261213.jpg)
 - [UBERSUGGEST_reaccion_de_maillard_ES_20261203.jpg](01_investigacion/UBERSUGGEST_reaccion_de_maillard_ES_20261203.jpg)
 
 ## 02_web
