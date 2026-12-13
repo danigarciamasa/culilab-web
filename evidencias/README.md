@@ -20,6 +20,7 @@ Investigación de marca, mercado, competidores y palabras clave (Pieza 1 y 3)
 - [37_Fuente_Scoolinary_planes-precios_2026-10-29.jpg](01_investigacion/37_Fuente_Scoolinary_planes-precios_2026-10-29.jpg)
 - [38_Redes_Instagram_culilab.es_LIBRE_2026-10-29.jpg](01_investigacion/38_Redes_Instagram_culilab.es_LIBRE_2026-10-29.jpg)
 - [39_Redes_TikTok_culilab.es_LIBRE_2026-10-29.jpg](01_investigacion/39_Redes_TikTok_culilab.es_LIBRE_2026-10-29.jpg)
+- [UBERSUGGEST_curso-cocina-baja-temperatura_ES_20261213.jpg](01_investigacion/UBERSUGGEST_curso-cocina-baja-temperatura_ES_20261213.jpg)
 - [UBERSUGGEST_reaccion_de_maillard_ES_20261203.jpg](01_investigacion/UBERSUGGEST_reaccion_de_maillard_ES_20261203.jpg)
 
 ## 02_web
@@ -89,7 +90,8 @@ Redes sociales: perfiles de Instagram y TikTok (Pieza 4)
 Campaña de Google Ads planificada: estructura, palabras clave, anuncios y simulación (Pieza 5)
 
 - [CuliLab_M6_campana_SEM.xlsx](05_campana/CuliLab_M6_campana_SEM.xlsx)
-- [M6_simulacion_anuncios.png](05_campana/M6_simulacion_anuncios.png)
+- [M6_simulacion_anuncios.png](05_campana/M6_simulacion_anuncios.png) (versión inicial)
+- [anuncios_campana_revisada_20261213.png](05_campana/anuncios_campana_revisada_20261213.png) (campaña revisada el 13/12/2026: dos campañas sobre la demanda medida)
 
 ## 06_conversion_analitica
 Conversión y analítica: GA4, Brevo (formularios, doble opt-in, alta de prueba), emails, flujo y cuadro de mando (Pieza 6)
